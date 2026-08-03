@@ -1,0 +1,20 @@
+<p>
+    <a href="{% url 'learning_logs:index' %}">Learning Log</a>
+    <a href="{% url 'learning_logs:topics' %}">Topics</a>
+
+    {% if user.is_authenticated %}
+        Hello, {{ user.username }}.
+        <!-- 登出用表单POST提交，行内显示，和文字放一起 -->
+        <form action="{% url 'users:logout' %}" method="post" style="display: inline;">
+            {% csrf_token %}
+            <button type="submit" style="border: none; background: none; color: blue; text-decoration: underline; cursor: pointer; font-size: inherit;">
+                Log out
+            </button>
+        </form>
+    {% else %}
+        <a href="{% url 'users:register' %}">Register</a>
+        <a href="{% url 'users:login' %}">Log in</a>
+    {% endif %}
+</p>
+
+{% block content %}{% endblock content %}

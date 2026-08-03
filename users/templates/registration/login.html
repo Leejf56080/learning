@@ -1,0 +1,24 @@
+{% extends "learning_logs/base.html" %}
+{% load django_bootstrap5 %}
+
+{% block page_header %}
+  <h2>Log in to your account</h2>
+{% endblock page_header %}
+
+{% block content %}
+  <!-- ✅ 添加 col-md-6 限制表单宽度，避免在全宽容器中拉伸过长 -->
+  <div class="col-md-6">
+    <form method="post" action="{% url 'users:login' %}" class="form">
+      {% csrf_token %}
+      
+      <!-- ✅ bootstrap_form 会自动为每个字段添加 mb-3 间距，无需额外处理 -->
+      {% bootstrap_form form %}
+
+      <input type="hidden" name="next" value="{% url 'learning_logs:index' %}" />
+
+      
+      <button name="submit" class="btn btn-primary">Log in</button>
+      
+    </form>
+  </div>
+{% endblock content %}
