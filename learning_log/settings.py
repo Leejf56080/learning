@@ -19,7 +19,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # ========== 安全配置 ==========
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'fallback-key-for-local-dev-only')
 DEBUG = os.environ.get('DJANGO_DEBUG', 'False') == 'True'
-ALLOWED_HOSTS = ['your-app-name.onrender.com', 'localhost', '127.0.0.1']
+ALLOWED_HOSTS = ['Leejf.pythonanywhere.com', 'localhost', '127.0.0.1']
 CSRF_TRUSTED_ORIGINS = ['https://your-app-name.onrender.com']
 
 # ========== 应用配置 ==========
@@ -109,3 +109,5 @@ STORAGES = {
 
 # ========== 自定义设置 ==========
 LOGIN_URL = 'users:login'
+# ========== WhiteNoise 静态文件 ==========
+STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
